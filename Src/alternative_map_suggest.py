@@ -1,13 +1,14 @@
-
-import pandas as pd #to read CSV data.
-import folium  # to draw interactive maps.
+import os
+import pandas as pd
+import folium
 from geopy.geocoders import Nominatim #to fetch latitude/longitude for place names.
 
 # Load traffic data
-data = pd.read_csv(r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\pune_traffic_data.csv")
-
-print("Columns in CSV:", data.columns)  
-print("Unique locations in CSV:", data['Location'].unique())  # Debugging
+file_path = os.path.join("data", "pune_traffic_data.csv")
+data = pd.read_csv(file_path)
+data.columns = data.columns.str.strip().str.lower().str.replace(" ", "_")
+print("Columns in CSV:", data.columns.tolist())
+print("Unique locations in CSV:", data['location'].unique())  # Debugging
 
 # Geopy setup
 geolocator = Nominatim(user_agent="pune_traffic")
@@ -15,11 +16,11 @@ geolocator = Nominatim(user_agent="pune_traffic")
 # Function to get coordinates
 def get_coordinates(location):
     # Normalize strings for matching
-    row = data[data['Location'].str.lower().str.strip() == location.lower().strip()]
+    row = data[data['location'].str.lower().str.strip() == location.lower().strip()]
     if not row.empty:
         # If CSV already has lat/lon use them
-        if 'Latitude' in data.columns and 'Longitude' in data.columns:
-            return float(row['Latitude'].values[0]), float(row['Longitude'].values[0])
+        if 'latitude' in data.columns and 'longitude' in data.columns:
+            return float(row['latitude'].values[0]), float(row['longitude'].values[0])
         else:
             # Otherwise fetch using geopy
             loc = geolocator.geocode(f"{location}, Pune, India")
@@ -106,5 +107,8 @@ legend_html = '''
 map_.get_root().html.add_child(folium.Element(legend_html))
 
 # Save map
-map_.save(r"C:\Users\NIKHIL\Desktop\New folder\data\traffic_route_map.html")
-print("✅ Map saved at: C:\\Users\\NIKHIL\\Desktop\\New folder\\data\\traffic_route_map.html")
+os.makedirs("data", exist_ok=True)
+map_.save(os.path.join("data", "traffic_route_map.html"))
+output_file = os.path.join("data", "traffic_route_map.html")
+map_.save(output_file)
+print(f"✅ Map saved at: {output_file}")

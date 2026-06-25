@@ -1,0 +1,6 @@
+📊 Traffic Analysis Summary
+
+1️⃣ Most traffic falls in Medium and High levels, indicating frequent congestion.
+2️⃣ Hinjawadi and Baner have the highest congestion due to IT parks.
+3️⃣ Peak hours: 9-11 AM and 5-7 PM, suggesting office rush.
+4️⃣ Rainy days show higher Severe traffic levels, indicating waterlogging issues.

@@ -2,7 +2,9 @@ import pandas as pd
 import folium  #Create interactive maps in Python.
 
 # Load the dataset
-file_path = r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\pune_traffic_data.csv"
+import os
+
+file_path = os.path.join("data", "pune_traffic_data.csv")
 df = pd.read_csv(file_path)
 
 # Normalize column names (lowercase + remove spaces)
@@ -21,28 +23,42 @@ def get_color(traffic_level):
     else:
         return "red"
 
-# Filter by traffic levels safely
-if "traffic_level" in df.columns and "latitude" in df.columns and "longitude" in df.columns:
-    low_traffic = df[df['traffic_level'].str.lower() == 'low'].sample(min(10, len(df)))
-    medium_traffic = df[df['traffic_level'].str.lower() == 'medium'].sample(min(10, len(df)))
-    high_traffic = df[df['traffic_level'].str.lower().isin(['high', 'severe'])].sample(min(10, len(df)))
+# Coordinates of major Pune locations
+location_coords = {
+    "Katraj": (18.4529, 73.8669),
+    "Hadapsar": (18.5089, 73.9260),
+    "Swargate": (18.5018, 73.8636),
+    "Kothrud": (18.5074, 73.8077),
+    "Shivajinagar": (18.5308, 73.8475),
+    "Hinjewadi": (18.5912, 73.7389),
+    "Wakad": (18.5975, 73.7898),
+    "Baner": (18.5590, 73.7868),
+    "Aundh": (18.5610, 73.8070),
+    "Pimpri": (18.6298, 73.7997)
+}
 
-    filtered_df = pd.concat([low_traffic, medium_traffic, high_traffic])
+# Plot markers using location names
+for _, row in df.iterrows():
+    location = row["location"]
 
-    # Plot points
-    for _, row in filtered_df.iterrows():
-        folium.CircleMarker(
-            location=(row['latitude'], row['longitude']),
-            radius=7,
-            color=get_color(row['traffic_level']),
-            fill=True,
-            fill_color=get_color(row['traffic_level']),
-            fill_opacity=0.7
-        ).add_to(pune_map)
+    if location not in location_coords:
+        continue
 
-    # Save map
-    heatmap_file = r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\traffic_heatmap.html"
-    pune_map.save(heatmap_file)
-    print(f"✅ Focused traffic heatmap created: {heatmap_file}")
-else:
-    print("❌ Your dataset does not have required columns (latitude, longitude, traffic_level).")
+    lat, lon = location_coords[location]
+
+    folium.CircleMarker(
+        location=(lat, lon),
+        radius=7,
+        color=get_color(row["traffic_level"]),
+        fill=True,
+        fill_color=get_color(row["traffic_level"]),
+        fill_opacity=0.7,
+        popup=f"{location} - {row['traffic_level']}"
+    ).add_to(pune_map)
+
+os.makedirs("data", exist_ok=True)
+
+heatmap_file = os.path.join("data", "traffic_heatmap.html")
+pune_map.save(heatmap_file)
+
+print(f"✅ Heatmap saved to {heatmap_file}")

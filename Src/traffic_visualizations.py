@@ -9,8 +9,9 @@ output_dir = "PuneTrafficManagement/outputs"
 os.makedirs(output_dir, exist_ok=True)
 
 # Load data (CSV file, not HTML!)
-df = pd.read_csv(r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\pune_traffic_data.csv")
+import os
 
+df = pd.read_csv(os.path.join("data", "pune_traffic_data.csv"))
 # Set Seaborn style
 sns.set(style="whitegrid")
 

@@ -1,8 +1,9 @@
 import pandas as pd
 
 # Load the data
-data = pd.read_csv(r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\pune_traffic_data.csv")
+import os
 
+data = pd.read_csv(os.path.join("data", "pune_traffic_data.csv"))
 # Print all column names to find the correct one
 print("Available Columns:")
 print(data.columns)

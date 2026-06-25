@@ -8,8 +8,9 @@ import time
 
 # -------------------------
 # Load traffic data
-# -------------------------
-file_path = r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\pune_traffic_data.csv"
+import os
+
+file_path = os.path.join("data", "pune_traffic_data.csv")
 df = pd.read_csv(file_path)
 df.columns = df.columns.str.strip().str.lower()
 print("Columns in dataset:", df.columns.tolist())
@@ -105,7 +106,10 @@ for segment in high_traffic_coords:
 folium.Marker([start_lat, start_lon], popup=start_location, icon=folium.Icon(color="blue")).add_to(pune_map)
 folium.Marker([end_lat, end_lon], popup=end_location, icon=folium.Icon(color="blue")).add_to(pune_map)
 
-# Save map
-route_file = r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\optimized_route.html"
+import os
+
+os.makedirs("data", exist_ok=True)
+route_file = os.path.join("data", "optimized_route.html")
 pune_map.save(route_file)
+print(f"Route saved to: {route_file}")
 print(f"✅ Optimized route map created: {route_file}")

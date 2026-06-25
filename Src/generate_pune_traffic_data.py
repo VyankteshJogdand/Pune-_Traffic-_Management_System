@@ -30,5 +30,5 @@ data = {
 df = pd.DataFrame(data)
 
 # Save to CSV
-df.to_csv(r"C:\Users\NIKHIL\Desktop\New folder\PuneTrafficManagement\data\pune_traffic_data.csv", index=False)
+df.to_csv("data/pune_traffic_data.csv", index=False)
 print("✅ Pune traffic dataset generated successfully with 5500+ entries!")
